@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<!--
+  ARCHETYPE: story-scroll
+  BEST FOR: long-form narratives, brand stories, mission-driven launches,
+            product reveals with pacing, editorial features, retreats, films.
+  REFERENCES: apple.com/iphone, fragmented.fm, are.na/blog longreads.
+  STRUCTURE: nav · hero (full-bleed image + h1 anchor) · chapter 01 · pull-quote ·
+             chapter 02 · gallery interstitial · chapter 03 · cta · footer.
+  Sections are numbered, sticky chapter labels track scroll progress.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>chicken over rice — this whole site got built because somebody said the words out loud</title>
+  <meta name="description" content="this whole site got built because somebody said the words out loud">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="chicken over rice">
+  <meta property="og:description" content="this whole site got built because somebody said the words out loud">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #fff8e6;
+      --bg1: #fffefa;
+      --bg2: #ffffff;
+      --ink0: #1a1208;
+      --ink1: #3c3529;
+      --ink-mute: #817a6c;
+      --line: #ddd6c5;
+      --line-strong: #bab3a3;
+      --accent: #e8341c;
+      --accent-soft: #f6aa95;
+      --display: 'Bricolage Grotesque', ui-serif, Georgia, serif;
+      --body: 'Inter', ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(16px, 0.5vw + 14px, 19px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrow { max-width: 680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 18px clamp(20px, 4vw, 32px);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 60%, transparent), transparent);
+      mix-blend-mode: difference;
+    }
+    nav .brand { font-family: var(--display); font-weight: 600; color: var(--ink0); text-decoration: none; font-size: 17px; letter-spacing: -0.01em; }
+    nav .chapter-tracker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink0); }
+
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: flex-end;
+      padding: 0 0 clamp(48px, 8vw, 96px); overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg0) 30%, transparent) 50%, var(--bg0) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; padding: 0 clamp(20px, 4vw, 32px); max-width: 900px; }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 9vw, 110px); line-height: 0.96; letter-spacing: -0.03em;
+      font-weight: 600; font-style: italic;
+      margin-top: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero .lede { color: var(--ink1); margin-top: 28px; font-size: clamp(18px, 1vw + 14px, 22px); max-width: 56ch; }
+
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding: 8px 14px;
+      border: 1px solid var(--accent-soft); border-radius: 999px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .chapter { padding: clamp(96px, 14vw, 180px) 0; position: relative; }
+    .chapter h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em;
+      margin: 24px 0;
+    }
+    .chapter h2 em { font-style: italic; color: var(--accent); }
+    .chapter .num {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .chapter p { margin-top: 24px; color: var(--ink1); }
+    .chapter p:first-of-type::first-letter {
+      font-family: var(--display); font-size: 4em; line-height: 0.9;
+      float: left; padding: 0.05em 0.12em 0 0; color: var(--accent); font-weight: 600;
+    }
+
+    .pullquote {
+      padding: clamp(64px, 10vw, 120px) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .pullquote blockquote {
+      font-family: var(--display); font-style: italic; font-weight: 500;
+      font-size: clamp(28px, 5vw, 56px); line-height: 1.2; letter-spacing: -0.02em;
+      max-width: 22ch; margin: 0 auto; text-align: center;
+    }
+    .pullquote blockquote em { color: var(--accent); font-style: normal; }
+    .pullquote cite { display: block; margin-top: 32px; text-align: center; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .gallery { padding: clamp(64px, 10vw, 120px) 0; }
+    .gallery-grid {
+      display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 720px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+    .gallery-grid img {
+      width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; border-radius: 8px;
+      transition: transform .6s ease;
+    }
+    .gallery-grid img:hover { transform: scale(1.02); }
+
+    .cta-section { padding: clamp(80px, 12vw, 140px) 0; text-align: center; }
+    .cta-section h2 { font-family: var(--display); font-style: italic; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.025em; }
+    .cta-section h2 em { font-style: normal; color: var(--accent); }
+    .cta-section p { color: var(--ink1); margin: 24px auto 0; max-width: 50ch; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 56px; padding: 0 28px;
+      border-radius: 12px; font-weight: 500; font-size: 16px;
+      text-decoration: none; transition: transform .2s ease;
+      margin-top: 36px;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer .links a { color: var(--ink1); text-decoration: none; }
+    footer .links a:hover { color: var(--accent); }
+    footer .made { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(30px); animation: reveal .9s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 16px; }
+.btn-ghost { background: transparent; color: var(--ink0); border: 1.5px solid var(--ink0); }
+.btn-ghost:hover { background: var(--ink0); color: var(--bg0); transform: translateY(-1px); }
+
+.composed { padding: clamp(80px, 12vw, 160px) 0; position: relative; }
+.composed h2 { font-family: var(--display); font-weight: 700; font-style: normal; font-size: clamp(40px, 7vw, 84px); line-height: .98; letter-spacing: -0.03em; margin: 18px 0 28px; }
+.composed h2 em { font-style: italic; color: var(--accent); }
+.composed h3 { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.01em; }
+.composed p { color: var(--ink1); margin-top: 18px; max-width: 60ch; font-size: clamp(17px, .6vw + 14px, 20px); }
+.composed .num { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+
+/* manifesto first-letter */
+.composed-manifesto p:first-of-type::first-letter { font-family: var(--display); font-size: 4.4em; line-height: .85; float: left; padding: 6px 14px 0 0; color: var(--accent); font-weight: 800; font-style: normal; }
+
+/* two-column */
+.two-col { display: grid; gap: clamp(28px, 4vw, 64px); align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 880px) { .two-col { grid-template-columns: 1.05fr 1fr; } .two-col.reverse { grid-template-columns: 1fr 1.05fr; } .two-col.reverse .col-img { order: -1; } }
+.col-img img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 14px; box-shadow: 0 30px 80px -30px rgba(26,18,8,.35); }
+.col-img.small img { aspect-ratio: 1/1; max-width: 380px; margin-left: auto; }
+
+/* three pillars */
+.pillars { display: grid; gap: clamp(20px, 3vw, 40px); grid-template-columns: 1fr; margin-top: 44px; }
+@media (min-width: 720px) { .pillars { grid-template-columns: repeat(3, 1fr); } }
+.pillar { padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg1); transition: transform .25s ease, border-color .25s ease; }
+.pillar:hover { transform: translateY(-3px); border-color: var(--accent); }
+.pillar-num { font-family: var(--display); font-style: italic; font-size: 36px; color: var(--accent); margin-bottom: 12px; line-height: 1; }
+.pillar h3 { margin-bottom: 8px; }
+.pillar p { margin-top: 6px; font-size: 16px; line-height: 1.55; }
+.pillar-img { margin-top: clamp(40px, 6vw, 72px); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(26,18,8,.35); }
+.pillar-img img { width: 100%; height: auto; max-height: 540px; object-fit: cover; display: block; }
+
+/* order list */
+.order-list { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.order-list li { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 22px 0; border-bottom: 1px solid var(--line); position: relative; }
+@media (min-width: 600px) { .order-list li { grid-template-columns: 220px 1fr; gap: 24px; align-items: baseline; } }
+.order-list li::before { content: "✦"; position: absolute; left: -24px; top: 22px; color: var(--accent); font-size: 14px; opacity: 0; transition: opacity .2s ease, transform .2s ease; }
+.order-list li:hover::before { opacity: 1; transform: translateX(4px); }
+.ord-title { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 1.6vw, 26px); color: var(--ink0); }
+.ord-body { color: var(--ink1); font-size: 16px; line-height: 1.55; }
+
+/* sauce-stripe divider */
+.sauce-stripe { height: 6px; width: 100%; background: linear-gradient(90deg, transparent 0%, var(--accent) 18%, var(--accent) 82%, transparent 100%); position: relative; transform: rotate(-0.4deg); margin: 0; opacity: .92; }
+.sauce-stripe::before, .sauce-stripe::after { content: ""; position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); transform: translateY(-50%); filter: blur(.4px); }
+.sauce-stripe::before { left: 12%; }
+.sauce-stripe::after { right: 12%; }
+
+/* cta band */
+.composed-cta { text-align: center; background: linear-gradient(180deg, var(--bg1) 0%, var(--bg0) 100%); }
+.composed-cta h2 { margin-left: auto; margin-right: auto; max-width: 14ch; }
+.composed-cta p { margin-left: auto; margin-right: auto; }
+
+/* p.s. */
+.composed-ps h2 { font-size: clamp(36px, 5.5vw, 64px); }
+.composed-ps .num { color: var(--ink-mute); }
+
+/* hero buttons row */
+.hero .btn { margin-top: 0; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+
+/* faint cream texture overlay */
+body { background-image: radial-gradient(circle at 20% 10%, rgba(232, 52, 28, 0.04), transparent 40%), radial-gradient(circle at 80% 80%, rgba(232, 52, 28, 0.05), transparent 40%); background-attachment: fixed; }
+
+/* nav refinement */
+nav .brand { font-style: italic; }
+nav .brand::before { content: "✦ "; color: var(--accent); font-style: normal; }
+
+/* footer tweaks */
+footer .links a { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">chicken over rice</a>
+  <span class="chapter-tracker">A WEBSITE · MADE BY TALKING</span>
+</nav>
+<section class="hero">
+  <div class="hero-bg"><img src="assets/hero.jpg" alt="a foil tray of chicken over rice, white and red sauce stripes, plastic fork"></div>
+  <div class="hero-content">
+    <span class="kicker"><span class="dot"></span>A WEBSITE · MADE BY TALKING</span>
+    <h1>chicken. over. <em>rice.</em></h1>
+    <p class="lede">this whole site got built because somebody said the words out loud. that's it. that's the magic.</p>
+    <div class="hero-ctas" style="margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;">
+      <a href="#the-plate" class="btn btn-primary">scroll, i'm hungry →</a>
+      <a href="#make-one" class="btn btn-ghost">make your own</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 / manifesto -->
+<section class="composed composed-manifesto" id="the-premise">
+  <div class="narrow">
+    <span class="num">01 — THE PREMISE</span>
+    <h2>you can make a website by talking to it.</h2>
+    <p>no models. no credits. no pricing tiers.</p>
+    <p>you say a thing. the thing appears.</p>
+    <p>today the thing is chicken over rice. tomorrow it could be your mom's birthday card or a shrine to your dog. doesn't matter. the point is: <em>you talked, and a website happened.</em></p>
+  </div>
+</section>
+
+<!-- divider stripe -->
+<div class="sauce-stripe" aria-hidden="true"></div>
+
+<!-- 02 / narrative-quote — the plate -->
+<section class="composed composed-narrative" id="the-plate">
+  <div class="wrap two-col">
+    <div class="col-text">
+      <span class="num">02 — THE PLATE, DESCRIBED CORRECTLY</span>
+      <h2>the plate, <em>described correctly.</em></h2>
+      <p>yellow rice. chicken chopped fine on the flat-top. lettuce that's mostly there for the crunch. a tomato wedge nobody asked for. white sauce in a stripe. red sauce if you're brave. tinfoil tray, plastic fork, hands warm through the bag the whole walk home.</p>
+    </div>
+    <div class="col-img"><img src="assets/rice.jpg" alt="macro of glistening yellow saffron rice grains"></div>
+  </div>
+</section>
+
+<!-- 03 / three pillars -->
+<section class="composed composed-three" id="why-it-rules">
+  <div class="wrap">
+    <span class="num">03 — WHY IT RULES</span>
+    <h2>three things, <em>that's it.</em></h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">i.</div>
+        <h3>it's cheap</h3>
+        <p>price varies by cart and city, but you walk away full and you didn't even check your bank app.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">ii.</div>
+        <h3>it's everywhere</h3>
+        <p>every other corner after dark. the line tells you which one's good.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">iii.</div>
+        <h3>it's the same, every time</h3>
+        <p>consistency is a love language. the cart never lets you down.</p>
+      </div>
+    </div>
+    <div class="pillar-img"><img src="assets/cart.jpg" alt="anonymous halal street cart at night, warm yellow cart lights glowing"></div>
+  </div>
+</section>
+
+<!-- pull quote -->
+<section class="pullquote">
+  <div class="narrow">
+    <blockquote>"all this stuff lives in the bay area. <em>it's barely even here.</em>"</blockquote>
+    <cite>— so we made something here. about something here. that anybody, anywhere, can do by just saying it.</cite>
+  </div>
+</section>
+
+<!-- 04 / list-grid — the order -->
+<section class="composed composed-order" id="the-order">
+  <div class="wrap two-col reverse">
+    <div class="col-img"><img src="assets/sauce.jpg" alt="white sauce squeeze bottle next to red hot sauce squeeze bottle on cream paper"></div>
+    <div class="col-text">
+      <span class="num">04 — THE ORDER</span>
+      <h2>say it like a <em>local.</em></h2>
+      <ul class="order-list">
+        <li><span class="ord-title">chicken over rice</span><span class="ord-body">the foundation. accept no substitutes.</span></li>
+        <li><span class="ord-title">white sauce</span><span class="ord-body">creamy, garlicky, slightly sweet. the peace treaty.</span></li>
+        <li><span class="ord-title">hot sauce — light</span><span class="ord-body">a stripe. respect the cart, respect yourself.</span></li>
+        <li><span class="ord-title">extra napkins</span><span class="ord-body">you will need them. trust.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- divider stripe -->
+<div class="sauce-stripe" aria-hidden="true"></div>
+
+<!-- 05 / cta-band -->
+<section class="composed composed-cta" id="make-one">
+  <div class="narrow">
+    <span class="num">05 — NOW YOU GO</span>
+    <h2>your turn. <em>say a thing.</em></h2>
+    <p>this page exists because someone said "make a website about how we love chicken over rice." that was the whole brief. that was the whole build.</p>
+    <p>so: pick a thing you love. say it out loud. watch the page show up.</p>
+    <a href="#" class="btn btn-primary">talk to it →</a>
+  </div>
+</section>
+
+<!-- 06 / contact-card / p.s. -->
+<section class="composed composed-ps">
+  <div class="wrap two-col">
+    <div class="col-text">
+      <span class="num">P.S.</span>
+      <h2><em>made by talking.</em><br>that's the whole thing.</h2>
+      <p>no shame in saying it twice. the medium is the wish.</p>
+    </div>
+    <div class="col-img small"><img src="assets/detail.jpg" alt="crumpled aluminum foil and a white plastic fork on cream paper"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap row">
+    <div class="made">made for @iqram · 2026-05-07 · made by talking. that's the whole thing.</div>
+    <div class="links"><a href="#the-premise">premise</a><a href="#the-plate">the plate</a><a href="#why-it-rules">why it rules</a><a href="#the-order">the order</a><a href="#make-one">your turn</a></div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#d6cdb8;font:11px/1 Inter,sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999"><img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span></a>
+
+</body>
+</html>
